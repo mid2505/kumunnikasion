@@ -19,9 +19,13 @@ class Server{
             buf = new BufferedReader(in);
             output = socket.getOutputStream();
             out = new PrintWriter(output, true);
-            String message = buf.readLine();
-            log("Server received the message : "+message);
-            out.println("bye client");
+            String message = "";
+            while(!message.equals("bye")){
+                message = buf.readLine();
+                log("Server received the message : "+message);
+                out.println("I'm Server : you have sent -> "+message);   
+            }
+            System.out.println("Connection Terminated");
             buf.close();
             out.close();
             socket.close();
