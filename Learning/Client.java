@@ -11,7 +11,6 @@ class Client{
         BufferedReader buf;
         OutputStream output;
         PrintWriter out;
-
         try{
             socket = new Socket("127.0.0.1",5678);
             input = socket.getInputStream();
@@ -20,10 +19,14 @@ class Client{
             output = socket.getOutputStream();
             out = new PrintWriter(output, true);
             Scanner sc = new Scanner(System.in);
-            String message = sc.nextLine();
-            out.println(message);
-            String response = buf.readLine();
-            System.out.println("Server Responded : " + response);
+            String message = "";
+            while(!message.equals("bye")){
+                message = sc.nextLine();
+                out.println(message);
+                String response = buf.readLine();
+                System.out.println("Server Responded : " + response);
+            }
+            System.out.println("Connection Terminated");
             buf.close();
             out.close();
             socket.close();                
